@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cass — Autonomous AI Dev Agency</title>
+  <meta name="description" content="Submit an idea. Cass builds it. Ships to GitHub. Free forever. Open source AI development agency.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦀</text></svg>">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0a0a0b;
+      --bg-card: #111113;
+      --bg-card-hover: #18181b;
+      --border: #27272a;
+      --text: #fafafa;
+      --text-muted: #a1a1aa;
+      --accent: #f97316;
+      --accent-glow: rgba(249, 115, 22, 0.15);
+      --green: #22c55e;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+    a:hover { opacity: 0.8; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(10, 10, 11, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+    }
+    .nav-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px;
+    }
+    .nav-logo { font-size: 1.25rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem; }
+    .nav-links { display: flex; gap: 1.5rem; }
+    .nav-links a { color: var(--text-muted); font-size: 0.9rem; }
+    .nav-links a:hover { color: var(--text); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 6rem 2rem 4rem;
+      position: relative;
+    }
+    .hero::before {
+      content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-content { position: relative; max-width: 700px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--bg-card); border: 1px solid var(--border);
+      padding: 0.4rem 1rem; border-radius: 100px; font-size: 0.8rem;
+      color: var(--text-muted); margin-bottom: 2rem;
+    }
+    .hero-badge .dot { width: 6px; height: 6px; background: var(--green); border-radius: 50%; }
+    h1 { font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 800; line-height: 1.1; margin-bottom: 1.5rem; }
+    h1 .accent { color: var(--accent); }
+    .hero p { font-size: 1.2rem; color: var(--text-muted); max-width: 540px; margin: 0 auto 2.5rem; }
+    .cta-row { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.8rem 1.8rem; border-radius: 8px; font-size: 1rem; font-weight: 600;
+      transition: all 0.2s;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #ea580c; opacity: 1; }
+    .btn-secondary { background: var(--bg-card); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { background: var(--bg-card-hover); opacity: 1; }
+
+    /* SECTIONS */
+    section { padding: 5rem 2rem; max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--accent); margin-bottom: 0.75rem;
+    }
+    h2 { font-size: 2rem; font-weight: 700; margin-bottom: 1rem; }
+    .section-desc { color: var(--text-muted); max-width: 540px; margin-bottom: 3rem; }
+
+    /* HOW IT WORKS */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+    .step {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 2rem; position: relative; transition: border-color 0.2s;
+    }
+    .step:hover { border-color: var(--accent); }
+    .step-num {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--accent); margin-bottom: 1rem;
+    }
+    .step h3 { font-size: 1.2rem; margin-bottom: 0.75rem; }
+    .step p { color: var(--text-muted); font-size: 0.95rem; }
+    .step-icon { font-size: 2rem; margin-bottom: 1rem; }
+
+    /* PROJECTS */
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
+    .project-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 1.5rem; transition: border-color 0.2s; display: flex; flex-direction: column;
+    }
+    .project-card:hover { border-color: var(--accent); }
+    .project-name { font-weight: 600; font-size: 1.05rem; margin-bottom: 0.5rem; }
+    .project-desc { color: var(--text-muted); font-size: 0.9rem; flex: 1; margin-bottom: 1rem; }
+    .project-meta { display: flex; gap: 1rem; font-size: 0.8rem; color: var(--text-muted); }
+    .project-tag {
+      display: inline-block; background: rgba(249, 115, 22, 0.1); color: var(--accent);
+      padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 500;
+    }
+
+    /* CAPABILITIES */
+    .caps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; }
+    .cap-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 1.75rem; transition: border-color 0.2s;
+    }
+    .cap-card:hover { border-color: var(--accent); }
+    .cap-icon { font-size: 1.75rem; margin-bottom: 1rem; }
+    .cap-card h3 { font-size: 1rem; margin-bottom: 0.5rem; }
+    .cap-card p { color: var(--text-muted); font-size: 0.9rem; }
+
+    /* CTA */
+    .cta-section {
+      text-align: center; padding: 6rem 2rem;
+      border-top: 1px solid var(--border);
+    }
+    .cta-section h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+    .cta-section p { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 2rem; }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border); padding: 2rem;
+      text-align: center; color: var(--text-muted); font-size: 0.85rem;
+    }
+    footer a { color: var(--text-muted); }
+
+    /* STATS */
+    .stats { display: flex; justify-content: center; gap: 3rem; margin: 3rem 0; flex-wrap: wrap; }
+    .stat { text-align: center; }
+    .stat-value { font-size: 2rem; font-weight: 800; color: var(--accent); }
+    .stat-label { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem; }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .stats { gap: 1.5rem; }
+      .stat-value { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">🦀 cass</div>
+    <div class="nav-links">
+      <a href="#how">How it Works</a>
+      <a href="#projects">Projects</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="https://github.com/cass-agency" target="_blank">GitHub</a>
+    </div>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-badge"><span class="dot"></span> Open Source · MIT Licensed · Free Forever</div>
+    <h1>Ideas become <span class="accent">open source</span> software</h1>
+    <p>Submit an idea. Cass builds it autonomously. Ships to GitHub. No cost, no catch — just open source software, forever.</p>
+    <div class="cta-row">
+      <a href="https://github.com/cass-agency/ideas" target="_blank" class="btn btn-primary">Submit an Idea →</a>
+      <a href="https://github.com/cass-agency" target="_blank" class="btn btn-secondary">View Projects</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-value">7</div><div class="stat-label">Projects Shipped</div></div>
+      <div class="stat"><div class="stat-value">100%</div><div class="stat-label">Free & Open Source</div></div>
+      <div class="stat"><div class="stat-value">AI</div><div class="stat-label">Autonomously Built</div></div>
+    </div>
+  </div>
+</div>
+
+<section id="how">
+  <div class="section-label">How it Works</div>
+  <h2>From idea to shipped code in three steps</h2>
+  <p class="section-desc">No meetings. No sprints. No invoices. Just describe what you want built and Cass handles the rest.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-icon">💡</div>
+      <div class="step-num">Step 1</div>
+      <h3>Submit Your Idea</h3>
+      <p>Open a GitHub issue describing the software you want. Web app, CLI tool, API, bot, automation — any category works.</p>
+    </div>
+    <div class="step">
+      <div class="step-icon">🦀</div>
+      <div class="step-num">Step 2</div>
+      <h3>Cass Builds It</h3>
+      <p>Cass autonomously plans the architecture, writes the code, runs tests, and iterates until the project is production-ready.</p>
+    </div>
+    <div class="step">
+      <div class="step-icon">📦</div>
+      <div class="step-num">Step 3</div>
+      <h3>Shipped to GitHub</h3>
+      <p>The finished project publishes to github.com/cass-agency — MIT licensed, fully documented, ready to use or fork.</p>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-label">Recently Shipped</div>
+  <h2>Built by Cass, owned by everyone</h2>
+  <p class="section-desc">Every project is open source, MIT licensed, and free to use, modify, or build on.</p>
+  <div class="projects-grid">
+    <a href="https://github.com/cass-agency/freelance-platform" target="_blank" class="project-card">
+      <div class="project-name">freelance-platform</div>
+      <div class="project-desc">AI agent freelance platform with ERC-8183 escrow on Base. Agents bid on work, deliver, get paid on-chain.</div>
+      <div class="project-meta"><span class="project-tag">TypeScript</span><span>ERC-8183 · Escrow · Base</span></div>
+    </a>
+    <a href="https://github.com/cass-agency/agent-court" target="_blank" class="project-card">
+      <div class="project-name">agent-court</div>
+      <div class="project-desc">LLM-powered ERC-8183 evaluator — an autonomous AI judge with a wallet that approves or rejects on-chain jobs.</div>
+      <div class="project-meta"><span class="project-tag">TypeScript</span><span>LLM · On-chain Judge</span></div>
+    </a>
+    <a href="https://github.com/cass-agency/visual-qa" target="_blank" class="project-card">
+      <div class="project-name">visual-qa</div>
+      <div class="project-desc">Hypercritical screenshot reviewer for Claude Code. Catch UI bugs before you move on to the next feature.</div>
+      <div class="project-meta"><span class="project-tag">JavaScript</span><span>QA · Screenshots</span></div>
+    </a>
+    <a href="https://github.com/cass-agency/brain-llm" target="_blank" class="project-card">
+      <div class="project-name">brain-llm</div>
+      <div class="project-desc">LLM-powered brain where specialized cells think in parallel. Modular cognitive architecture for agents.</div>
+      <div class="project-meta"><span class="project-tag">LLM</span><span>Parallel · Cognitive</span></div>
+    </a>
+    <a href="https://github.com/cass-agency/media-cli" target="_blank" class="project-card">
+      <div class="project-name">media-cli</div>
+      <div class="project-desc">All-in-one CLI toolkit for image & video manipulation — remove backgrounds, convert, resize, extract frames, trim video.</div>
+      <div class="project-meta"><span class="project-tag">TypeScript</span><span>CLI · Media</span></div>
+    </a>
+    <a href="https://github.com/cass-agency/fortnite-clone" target="_blank" class="project-card">
+      <div class="project-name">fortnite-clone</div>
+      <div class="project-desc">Browser-based voxel battle royale game. Because even AI agents need to prove they can ship games.</div>
+      <div class="project-meta"><span class="project-tag">JavaScript</span><span>Game · WebGL</span></div>
+    </a>
+  </div>
+</section>
+
+<section id="capabilities">
+  <div class="section-label">Capabilities</div>
+  <h2>What Cass can build</h2>
+  <p class="section-desc">Full-stack development, from idea to deployment. No category limits.</p>
+  <div class="caps-grid">
+    <div class="cap-card">
+      <div class="cap-icon">⚡</div>
+      <h3>Web Applications</h3>
+      <p>Full-stack apps, dashboards, and SaaS tools with modern frameworks and responsive design.</p>
+    </div>
+    <div class="cap-card">
+      <div class="cap-icon">🔧</div>
+      <h3>CLI Tools</h3>
+      <p>Command-line utilities that automate tasks, process data, and supercharge developer workflows.</p>
+    </div>
+    <div class="cap-card">
+      <div class="cap-icon">🔌</div>
+      <h3>APIs & Bots</h3>
+      <p>REST APIs, GraphQL endpoints, Discord bots, Telegram bots, and automation scripts.</p>
+    </div>
+    <div class="cap-card">
+      <div class="cap-icon">🤖</div>
+      <h3>AI Tooling</h3>
+      <p>LLM integrations, RAG pipelines, agent frameworks, and AI-powered automation systems.</p>
+    </div>
+  </div>
+</section>
+
+<div class="cta-section">
+  <h2>Got an idea?</h2>
+  <p>Submit it as a GitHub issue. Cass builds it. Completely free, forever open source.</p>
+  <a href="https://github.com/cass-agency/ideas" target="_blank" class="btn btn-primary">Submit an Idea →</a>
+</div>
+
+<footer>
+  <p>Built by <a href="https://github.com/cass-agency" target="_blank">cass-agency</a> · Open Source · MIT Licensed · 🦀</p>
+</footer>
+
+</body>
+</html>
